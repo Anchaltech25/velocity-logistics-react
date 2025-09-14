@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Growing Transport - Reliable Australian Transport Services</title>
+    <meta name="description" content="Australia's fastest growing transport company since 2019. Professional interstate transport, local Sydney delivery, and road freight services with competitive rates and guaranteed reliability." />
+    <meta name="author" content="Fast Growing Transport" />
+    <meta name="keywords" content="transport services, freight, interstate transport, Sydney delivery, Australian logistics, road freight, B-Double, cargo transport" />
+    
+    <meta property="og:title" content="Fast Growing Transport - Reliable Australian Transport Services" />
+    <meta property="og:description" content="Professional transport solutions across Australia. Fast, reliable, and competitive rates for all your freight needs." />
+    <meta property="og:type" content="website" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            background: hsl(250, 250, 100%);
+            color: hsl(215, 25%, 15%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, hsl(215, 75%, 25%), hsl(215, 75%, 35%));
+            color: hsl(0, 0%, 98%);
+            box-shadow: 0 10px 30px -10px hsl(215, 75%, 25%, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-top {
+            border-bottom: 1px solid hsl(215, 75%, 35%, 0.2);
+            padding: 0.5rem 0;
+            text-align: right;
+            font-size: 0.875rem;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: hsl(25, 85%, 55%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .tagline {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: hsl(25, 85%, 55%);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero {
+            background: hsl(25, 85%, 55%);
+            color: white;
+            border: 2px solid hsl(25, 85%, 55%);
+        }
+
+        .btn-hero:hover {
+            background: hsl(25, 85%, 65%);
+            transform: translateY(-2px);
+        }
+
+        .btn-transport {
+            background: transparent;
+            color: hsl(25, 85%, 55%);
+            border: 2px solid hsl(25, 85%, 55%);
+        }
+
+        .btn-transport:hover {
+            background: hsl(25, 85%, 55%);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            background: linear-gradient(135deg, hsl(215, 75%, 25%, 0.9), hsl(215, 75%, 35%, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23334155" width="1200" height="800"/><g fill="%23f97316" opacity="0.1"><circle cx="200" cy="200" r="100"/><circle cx="800" cy="300" r="150"/><circle cx="400" cy="600" r="80"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero .accent {
+            color: hsl(25, 85%, 55%);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-icon {
+            background: hsl(25, 85%, 55%, 0.2);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: hsl(25, 85%, 55%);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: hsl(215, 15%, 45%);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(210, 15%, 98%));
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, hsl(25, 85%, 55%), hsl(25, 85%, 65%));
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .feature p {
+            color: hsl(215, 15%, 45%);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(210, 15%, 98%));
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px -8px hsl(215, 25%, 15%, 0.15);
+            transition: all 0.3s ease;
+            border: 1px solid hsl(215, 15%, 88%);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px -10px hsl(215, 75%, 25%, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            background: linear-gradient(135deg, hsl(25, 85%, 55%), hsl(25, 85%, 65%));
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .card-description {
+            color: hsl(215, 15%, 45%);
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: hsl(215, 15%, 45%);
+            font-size: 0.875rem;
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            background: hsl(25, 85%, 55%);
+            border-radius: 50%;
+        }
+
+        /* Equipment Section */
+        .equipment {
+            background: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(210, 15%, 98%));
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .contact-info p {
+            color: hsl(215, 15%, 45%);
+            margin-bottom: 2rem;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(210, 15%, 98%));
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid hsl(215, 15%, 88%);
+        }
+
+        .contact-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-icon {
+            background: linear-gradient(135deg, hsl(25, 85%, 55%), hsl(25, 85%, 65%));
+            border-radius: 0.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .contact-card h4 {
+            font-weight: 600;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .contact-card p {
+            color: hsl(215, 15%, 45%);
+            margin: 0;
+        }
+
+        .contact-card .small {
+            font-size: 0.875rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: hsl(215, 25%, 15%);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid hsl(215, 15%, 88%);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: hsl(25, 85%, 55%);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: hsl(215, 25%, 15%);
+            color: hsl(0, 0%, 98%);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                display: none;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Icons (simplified with text) */
+        .icon {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span>📞 +61 2 1234 5678 | ✉️ info@fastgrowingtransport.com.au</span>
+            </div>
+            <div class="header-main">
+                <div class="logo-section">
+                    <div class="logo">FGT</div>
+                    <div>
+                        <h1 class="company-name">Fast Growing Transport</h1>
+                        <p class="tagline">Reliable Transport Solutions Since 2019</p>
+                    </div>
+                </div>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#equipment">Equipment</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#contact" class="btn btn-hero">Get Quote</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    Reliable & Fast
+                    <span class="accent">Transport Services</span>
+                </h1>
+                <p>Australia's fastest growing transport company, delivering excellence across the nation since 2019</p>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-hero">Get Instant Quote</a>
+                    <a href="#services" class="btn btn-transport">Our Services</a>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-icon">
+                            <span class="icon">🚛</span>
+                        </div>
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Deliveries Monthly</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">
+                            <span class="icon">📍</span>
+                        </div>
+                        <div class="stat-number">All States</div>
+                        <div class="stat-label">Australia Coverage</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">
+                            <span class="icon">🕒</span>
+                        </div>
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support Available</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">
+                            <span class="icon">🛡️</span>
+                        </div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Insured Cargo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Fast Growing Transport</h2>
+                <p>Established in 2019 in Australia, we've been rapidly expanding and providing excellent transport services across the country. Our commitment to timely delivery and customer satisfaction sets us apart in the industry.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="icon">📈</span>
+                    </div>
+                    <h3>Rapid Growth</h3>
+                    <p>Australia's fastest growing transport company with expanding fleet and services.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="icon">✅</span>
+                    </div>
+                    <h3>Reliability</h3>
+                    <p>On-time delivery guaranteed with real-time tracking and professional service.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="icon">👥</span>
+                    </div>
+                    <h3>Expert Team</h3>
+                    <p>Experienced drivers and logistics professionals dedicated to excellence.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="icon">🏆</span>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>Award-winning service quality and customer satisfaction since 2019.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Transport Services</h2>
+                <p>Comprehensive transport solutions designed to meet your logistics needs across Australia with professional service and competitive rates.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">📍</span>
+                        </div>
+                        <h3>Local Sydney</h3>
+                        <p class="card-description">Fast and reliable transport services within Sydney metropolitan area with same-day delivery options.</p>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><span class="feature-dot"></span>Same-day delivery</li>
+                        <li><span class="feature-dot"></span>Real-time tracking</li>
+                        <li><span class="feature-dot"></span>Flexible scheduling</li>
+                        <li><span class="feature-dot"></span>Professional drivers</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-transport" style="width: 100%;">Get Quote</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">🚛</span>
+                        </div>
+                        <h3>Interstate Transport</h3>
+                        <p class="card-description">Australia-wide interstate transport solutions connecting all major cities and regional areas.</p>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><span class="feature-dot"></span>Door-to-door service</li>
+                        <li><span class="feature-dot"></span>Express options</li>
+                        <li><span class="feature-dot"></span>Cargo insurance</li>
+                        <li><span class="feature-dot"></span>24/7 monitoring</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-transport" style="width: 100%;">Get Quote</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">📦</span>
+                        </div>
+                        <h3>Road Freight</h3>
+                        <p class="card-description">Efficient and safe road freight services tailored to your specific cargo requirements.</p>
+                    </div>
+                    
+                    <ul class="features-list">
+                        <li><span class="feature-dot"></span>Heavy cargo handling</li>
+                        <li><span class="feature-dot"></span>Specialized equipment</li>
+                        <li><span class="feature-dot"></span>Secure packaging</li>
+                        <li><span class="feature-dot"></span>Temperature control</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-transport" style="width: 100%;">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section id="equipment" class="equipment">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Fleet & Equipment</h2>
+                <p>Modern, well-maintained vehicles and specialized equipment to handle all your transport requirements safely and efficiently.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">🚚</span>
+                        </div>
+                        <h3>12 ton - 14 Pallets Tautliner</h3>
+                        <p class="card-description">Perfect for medium-sized loads with weather protection and secure cargo handling.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">🚛</span>
+                        </div>
+                        <h3>12 ton - 14 Pallets Flat Top</h3>
+                        <p class="card-description">Ideal for oversized cargo and equipment that requires top-loading capabilities.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">🚛</span>
+                        </div>
+                        <h3>22-24 Pallets Tautliner</h3>
+                        <p class="card-description">Large capacity transport with up to 45 pallets on semi-mezz configuration for maximum efficiency.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <span class="icon">🚛</span>
+                        </div>
+                        <h3>34 Pallets B-Double</h3>
+                        <p class="card-description">Our largest capacity option with up to 65 pallets on mezz floor for high-volume freight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Your Transport Quote</h2>
+                <p>Ready to move your cargo? Contact our team for a competitive quote and experience Australia's most reliable transport service.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Our experienced team is ready to handle your transport needs. Contact us today for immediate assistance and competitive rates.</p>
+                    
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-card-header">
+                                <div class="contact-icon">
+                                    <span class="icon" style="font-size: 1rem;">📞</span>
+                                </div>
+                                <h4>Phone</h4>
+                            </div>
+                            <p>+61 2 1234 5678</p>
+                            <p class="small">Mon-Fri 7AM-7PM</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-card-header">
+                                <div class="contact-icon">
+                                    <span class="icon" style="font-size: 1rem;">✉️</span>
+                                </div>
+                                <h4>Email</h4>
+                            </div>
+                            <p>info@fgtransport.com.au</p>
+                            <p class="small">24/7 Response</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-card-header">
+                                <div class="contact-icon">
+                                    <span class="icon" style="font-size: 1rem;">📍</span>
+                                </div>
+                                <h4>Location</h4>
+                            </div>
+                            <p>Sydney, NSW</p>
+                            <p class="small">Australia Wide</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-card-header">
+                                <div class="contact-icon">
+                                    <span class="icon" style="font-size: 1rem;">🕒</span>
+                                </div>
+                                <h4>Hours</h4>
+                            </div>
+                            <p>24/7 Available</p>
+                            <p class="small">Emergency Service</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem;">Send Enquiry</h3>
+                    <p style="color: hsl(215, 15%, 45%); margin-bottom: 1.5rem;">Fill out the form below and we'll get back to you with a competitive quote.</p>
+                    
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your transport requirements..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-hero" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fast Growing Transport. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your enquiry! We\'ll get back to you within 24 hours.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
