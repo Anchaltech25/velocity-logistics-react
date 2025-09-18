@@ -7,18 +7,18 @@ const Header = () => {
     <header className="bg-gradient-hero text-primary-foreground shadow-elegant sticky top-0 z-50">
       <div className="container mx-auto px-4">
         {/* Top bar with contact info */}
-        <div className="hidden md:flex justify-end items-center py-2 text-sm border-b border-primary-glow/20">
+        {/* <div className="hidden md:flex justify-end items-center py-2 text-sm border-b border-primary-glow/20">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4" />
-              <span>+61 2 1234 5678</span>
+              <span>+61 4 3376 5719</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4" />
               <span>info@fastgrowingtransport.com.au</span>
             </div>
           </div>
-        </div>
+        </div> */}
         
         {/* Main header */}
         <div className="flex justify-between items-center py-4">

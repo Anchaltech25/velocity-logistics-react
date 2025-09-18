@@ -9,7 +9,7 @@ const EquipmentSection = () => {
       pallets: "14 pallets",
       description: "Perfect for medium-sized loads with weather protection",
       icon: Package,
-      specs: ["6m x 2.4m deck", "Curtain sides", "Weather protection", "Urban access"]
+      specs: ["Curtain sides", "Weather protection", "Urban access"]
     },
     {
       title: "12 ton - 14 Pallets Flat Top",
@@ -17,23 +17,23 @@ const EquipmentSection = () => {
       pallets: "14 pallets",
       description: "Open deck transport for oversized or unusual shaped cargo",
       icon: Truck,
-      specs: ["6m x 2.4m deck", "Open top loading", "Crane accessible", "Flexible loading"]
+      specs: ["Open top loading", "Crane accessible", "Flexible loading"]
     },
     {
       title: "22-24 Pallets Tautliner",
       capacity: "22-24 tonnes",
-      pallets: "Up to 45 pallets",
+      pallets: "Up to 22 - 45 pallets",
       description: "High capacity transport with mezzanine floor option",
       icon: Weight,
-      specs: ["12m x 2.4m deck", "Mezz floor option", "45 pallet capacity", "Long distance"]
+      specs: ["Mezz floor option with upto 45 pallets ", "All interstate australia wide"]
     },
     {
       title: "34 Pallets B-Double",
       capacity: "34+ tonnes",
-      pallets: "Up to 65 pallets",
+      pallets: "Up to 34 - 65 pallets",
       description: "Maximum capacity B-Double for large volume freight",
       icon: Ruler,
-      specs: ["19m total length", "Mezz floor option", "65 pallet capacity", "Interstate priority"]
+      specs: ["Mezz floor option with upto 65 pallets ", "All interstate australia wide"]
     }
   ];
 
@@ -79,7 +79,7 @@ const EquipmentSection = () => {
                   </div>
                   <div className="bg-accent/5 rounded-lg p-3 text-center">
                     <div className="text-2xl font-bold text-accent">{item.pallets}</div>
-                    <div className="text-sm text-muted-foreground">Pallets</div>
+                    <div className="text-sm text-muted-foreground">Spaces</div>
                   </div>
                 </div>
                 

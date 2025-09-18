@@ -20,9 +20,9 @@ const AboutSection = () => {
             <div className="bg-gradient-accent rounded-full p-6 inline-block mb-6 group-hover:scale-110 transition-smooth shadow-card">
               <TrendingUp className="w-10 h-10 text-accent-foreground" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">Rapid Growth</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">Equipments</h3>
             <p className="text-muted-foreground">
-              Australia's fastest growing transport company with expanding fleet and services.
+              Late model prime movers and trailer, fully maintained fleet.
             </p>
           </div>
           

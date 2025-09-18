@@ -51,15 +51,16 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">+61 2 1234 5678</span>
+                <span className="text-primary-foreground/80">+61 4 3376 5719</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">info@fgtransport.com.au</span>
+                <span className="text-primary-foreground/80">info@fastgrowingtransport.com.au</span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">Sydney, NSW Australia</span>
+                <span className="text-primary-foreground/80">12, McBeth place, Doonside, NSW
+Postcode 2767</span>
               </div>
               <div className="flex items-center gap-3">
                 <Truck className="w-5 h-5 text-accent" />

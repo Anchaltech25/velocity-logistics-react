@@ -35,8 +35,8 @@ const ServicesSection = () => {
             Our Transport Services
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive transport solutions designed to meet your logistics needs 
-            across Australia with professional service and competitive rates.
+            Comprehensive transport solutions designed to meet your interstate transport needs 
+            Australia wide with professional service and competitive rates.
           </p>
         </div>
         
