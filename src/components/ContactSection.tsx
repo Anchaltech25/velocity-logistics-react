@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "emailjs-com";
 
@@ -15,7 +15,20 @@ const ContactSection = () => {
     message: ""
   });
   const [loading, setLoading] = useState(false);
+  const [settings, setSettings] = useState<any>(null);
   const { toast } = useToast();
+
+  // Fetch settings from API
+  useEffect(() => {
+    fetch("https://fastgrowingtransport.com.au/admin/api/settings")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          setSettings(data.data);
+        }
+      })
+      .catch((err) => console.error("Failed to fetch settings:", err));
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,14 +36,14 @@ const ContactSection = () => {
 
     emailjs
       .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID, // your service ID
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID, // your template ID
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY // your public key
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
       .then(() => {
         toast({
@@ -54,6 +67,19 @@ const ContactSection = () => {
       ...prev,
       [e.target.name]: e.target.value,
     }));
+  };
+
+  // Format office hours
+  const formatHours = (start?: string, end?: string) => {
+    if (!start || !end) return "";
+    const formatTime = (time: string) => {
+      const [h, m] = time.split(":");
+      const hour = Number(h);
+      const ampm = hour >= 12 ? "PM" : "AM";
+      const displayHour = hour % 12 || 12;
+      return `${displayHour}:${m} ${ampm}`;
+    };
+    return `${formatTime(start)} - ${formatTime(end)}`;
   };
 
   return (
@@ -80,6 +106,7 @@ const ContactSection = () => {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-6">
+              {/* Phone Card */}
               <Card className="border-border/50 bg-gradient-card">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-3">
@@ -88,11 +115,14 @@ const ContactSection = () => {
                     </div>
                     <h4 className="font-semibold text-foreground">Phone</h4>
                   </div>
-                  <p className="text-muted-foreground">+61 4 3376 5719</p>
-                  <p className="text-sm text-muted-foreground">Mon-Fri 6AM-6PM</p>
+                  <p className="text-muted-foreground">{settings?.phone_number || "+61 4 3376 5719"}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {settings ? `${settings.working_days} ${formatHours(settings.working_hours_start, settings.working_hours_end)}` : "Mon-Fri 6AM-6PM"}
+                  </p>
                 </CardContent>
               </Card>
 
+              {/* Email Card */}
               <Card className="border-border/50 bg-gradient-card">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-3">
@@ -101,11 +131,12 @@ const ContactSection = () => {
                     </div>
                     <h4 className="font-semibold text-foreground">Email</h4>
                   </div>
-                  <p className="text-muted-foreground">info@fastgrowingtransport.com.au</p>
+                  <p className="text-muted-foreground">{settings?.email || "info@fastgrowingtransport.com.au"}</p>
                   <p className="text-sm text-muted-foreground">24/7 Response</p>
                 </CardContent>
               </Card>
 
+              {/* Address Card */}
               <Card className="border-border/50 bg-gradient-card">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-3">
@@ -114,13 +145,12 @@ const ContactSection = () => {
                     </div>
                     <h4 className="font-semibold text-foreground">Head Office</h4>
                   </div>
-                  <p className="text-muted-foreground">
-                    12, McBeth place, Doonside, NSW Postcode 2767
-                  </p>
+                  <p className="text-muted-foreground">{settings?.address || "12, McBeth place, Doonside, NSW Postcode 2767"}</p>
                   <p className="text-sm text-muted-foreground">Australia Wide</p>
                 </CardContent>
               </Card>
 
+              {/* Office Hours Card */}
               <Card className="border-border/50 bg-gradient-card">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-3">
@@ -129,8 +159,10 @@ const ContactSection = () => {
                     </div>
                     <h4 className="font-semibold text-foreground">Office Hours</h4>
                   </div>
-                  <p className="text-sm text-muted-foreground">Mon-Fri 6AM-6PM</p>
-                  <p className="text-muted-foreground">24/7 Available</p>
+                  <p className="text-sm text-muted-foreground">
+                    {settings ? formatHours(settings.working_hours_start, settings.working_hours_end) : "Mon-Fri 6AM-6PM"}
+                  </p>
+                  <p className="text-muted-foreground">{settings?.working_days || "Mon-Fri"}</p>
                   <p className="text-sm text-muted-foreground">Emergency Service</p>
                 </CardContent>
               </Card>

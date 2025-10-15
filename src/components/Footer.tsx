@@ -1,7 +1,22 @@
+import { useEffect, useState } from "react";
 import { Truck, MapPin, Phone, Mail, Facebook, Twitter, Linkedin } from "lucide-react";
 import logoFgt from "@/assets/logo-fgt.png";
 
 const Footer = () => {
+  const [settings, setSettings] = useState(null);
+
+  // Fetch settings API
+  useEffect(() => {
+    fetch("https://fastgrowingtransport.com.au/admin/api/settings")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          setSettings(data.data);
+        }
+      })
+      .catch((err) => console.error("Error fetching settings:", err));
+  }, []);
+
   return (
     <footer className="bg-gradient-hero text-primary-foreground">
       <div className="container mx-auto px-4 py-16">
@@ -51,16 +66,21 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">+61 4 3376 5719</span>
+                <span className="text-primary-foreground/80">
+                  {settings?.phone_number || "+61 4 3376 5719"}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">info@fastgrowingtransport.com.au</span>
+                <span className="text-primary-foreground/80">
+                  {settings?.email || "info@fastgrowingtransport.com.au"}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-accent" />
-                <span className="text-primary-foreground/80">12, McBeth place, Doonside, NSW
-Postcode 2767</span>
+                <span className="text-primary-foreground/80">
+                  {settings?.address || "12, McBeth place, Doonside, NSW Postcode 2767"}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <Truck className="w-5 h-5 text-accent" />

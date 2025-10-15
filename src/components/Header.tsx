@@ -32,6 +32,7 @@ const Header = () => {
           
           <nav className="hidden lg:flex items-center gap-8">
             <a href="#about" className="hover:text-accent transition-smooth">About</a>
+             <a href="#blogs" className="hover:text-accent transition-smooth">Blogs</a>
             <a href="#services" className="hover:text-accent transition-smooth">Services</a>
             <a href="#equipment" className="hover:text-accent transition-smooth">Equipment</a>
             <a href="#contact" className="hover:text-accent transition-smooth">Contact</a>
