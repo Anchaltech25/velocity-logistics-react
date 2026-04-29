@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Welcome to your Lovable project
 
 ## Project info
@@ -72,3 +73,7 @@ To connect a domain, navigate to Project > Settings > Domains and click Connect 
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
 # Fastgrowingtransport
+=======
+# Fast-Growing-Transport
+FGT (Fast Growing Transport ) is  website to provide transport services .
+>>>>>>> 65ce898dbb1c28d66c1b1fa4b3c90bb9690e1f7b

@@ -2,6 +2,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { Navigation, Pagination } from "swiper/modules";
 
 const Blog = () => {
   const { id } = useParams();
@@ -9,7 +14,7 @@ const Blog = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`https://fastgrowingtransport.com.au/admin/api/blogs/${id}`)
+    fetch(`http://127.0.0.1:8000/api/blogs/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) setBlog(data.data);
@@ -28,7 +33,10 @@ const Blog = () => {
       {error ? (
         <section className="py-20 text-center">
           <h2 className="text-3xl font-bold mb-6">{error}</h2>
-          <Link to="/" className="text-blue-600 font-semibold hover:underline">
+          <Link
+            to="/"
+            className="text-gray-800 font-semibold hover:text-gray-900 hover:underline"
+          >
             Back to Blogs
           </Link>
         </section>
@@ -43,29 +51,47 @@ const Blog = () => {
               {new Date(blog.created_at).toLocaleDateString()}
             </p>
 
-            {blog.image && (
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="w-full h-96 object-cover rounded-lg mb-6"
-              />
+            {/* Images Slider */}
+            {blog.images && blog.images.length > 0 && (
+              <Swiper
+                modules={[Navigation, Pagination]}
+                navigation
+                pagination={{ clickable: true }}
+                spaceBetween={20}
+                slidesPerView={1}
+                className="mb-6 rounded-lg"
+              >
+                {blog.images.map((img, index) => (
+                  <SwiperSlide key={index}>
+                    <img
+                      src={img}
+                      alt={`Blog Image ${index + 1}`}
+                      className="w-full h-96 object-cover rounded-lg"
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
             )}
 
-            <div className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
-              {blog.content}
-            </div>
+            {/* Rich Text Content */}
+            <div
+              className="text-gray-700 leading-relaxed text-lg"
+              dangerouslySetInnerHTML={{ __html: blog.content }}
+            />
 
             <div className="mt-10">
               <Link
                 to="/#blogs"
-                className="text-blue-600 font-semibold hover:underline"
+                className="text-gray-800 font-semibold hover:text-gray-900 hover:underline"
               >
                 ← Back to Blogs
               </Link>
             </div>
           </div>
         </section>
-      ) : null}
+      ) : (
+        <p className="text-center py-20">Loading...</p>
+      )}
 
       <Footer />
     </div>

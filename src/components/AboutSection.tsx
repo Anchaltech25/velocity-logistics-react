@@ -4,11 +4,11 @@ const AboutSection = () => {
   const [aboutData, setAboutData] = useState(null);
 
   useEffect(() => {
-    fetch("https://fastgrowingtransport.com.au/admin/api/about")
+    fetch("http://127.0.0.1:8000/api/about")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
-            console.log("API of aboutsection Response:", data);
+          console.log("API of aboutsection Response:", data);
           setAboutData(data.data);
         }
       })

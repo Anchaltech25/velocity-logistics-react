@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const EquipmentSection = () => {
   const [equipmentData, setEquipmentData] = useState(null);
 
   useEffect(() => {
-    fetch("https://fastgrowingtransport.com.au/admin/api/equipments")
+    fetch("http://127.0.0.1:8000/api/equipments")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.data.length > 0) {
@@ -56,7 +62,9 @@ const EquipmentSection = () => {
                     />
                   </div>
                   <div className="flex-1">
-                    <CardTitle className="text-xl text-foreground mb-2">{item.title}</CardTitle>
+                    <CardTitle className="text-xl text-foreground mb-2">
+                      {item.title}
+                    </CardTitle>
                     <CardDescription className="text-muted-foreground">
                       {item.description}
                     </CardDescription>
@@ -68,18 +76,26 @@ const EquipmentSection = () => {
                 {/* Capacity & Spaces */}
                 <div className="grid grid-cols-2 gap-4 mb-6">
                   <div className="bg-primary/5 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-primary">{item.capacity}</div>
-                    <div className="text-sm text-muted-foreground">Capacity</div>
+                    <div className="text-2xl font-bold text-primary">
+                      {item.capacity}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Capacity
+                    </div>
                   </div>
                   <div className="bg-accent/5 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-accent">{item.spaces}</div>
+                    <div className="text-2xl font-bold text-accent">
+                      {item.spaces}
+                    </div>
                     <div className="text-sm text-muted-foreground">Spaces</div>
                   </div>
                 </div>
 
                 {/* Specifications */}
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground mb-3">Specifications:</h4>
+                  <h4 className="font-semibold text-foreground mb-3">
+                    Specifications:
+                  </h4>
                   <div className="grid grid-cols-2 gap-2">
                     {item.specifications.map((spec, idx) => (
                       <div

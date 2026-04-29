@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Truck, MapPin, Clock, Shield, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Truck,
+  MapPin,
+  Clock,
+  Shield,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const HeroSection = () => {
   const [banners, setBanners] = useState([]);
@@ -10,7 +17,7 @@ const HeroSection = () => {
   useEffect(() => {
     const fetchBanner = async () => {
       try {
-        const res = await fetch("https://fastgrowingtransport.com.au/admin/api/banners");
+        const res = await fetch("http://127.0.0.1:8000/api/banners");
         const data = await res.json();
         if (data?.status === "success") setBanners(data.data);
       } catch (error) {
@@ -62,13 +69,19 @@ const HeroSection = () => {
       <div className="relative z-30 container mx-auto px-4 text-center text-white">
         <div className="max-w-4xl mx-auto animate-fade-in">
           <h2 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            {banner ? banner.title.split(" ").slice(0, 3).join(" ") : "Reliable & On time"}
+            {banner
+              ? banner.title.split(" ").slice(0, 3).join(" ")
+              : "Reliable & On time"}
             <span className="block text-accent">
-              {banner ? banner.title.split(" ").slice(3).join(" ") : "Transport Services"}
+              {banner
+                ? banner.title.split(" ").slice(3).join(" ")
+                : "Transport Services"}
             </span>
           </h2>
           <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl mx-auto">
-            {banner ? banner.description : "Australia's fastest growing transport company, delivering excellence across Australia wide since 2019"}
+            {banner
+              ? banner.description
+              : "Australia's fastest growing transport company, delivering excellence across Australia wide since 2019"}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -89,21 +102,32 @@ const HeroSection = () => {
               <div className="text-3xl font-bold text-accent">50+</div>
               <div className="text-sm text-white/80">Deliveries Monthly</div>
             </div>
-            <div className="text-center animate-scale-in" style={{ animationDelay: "0.1s" }}>
+            <div
+              className="text-center animate-scale-in"
+              style={{ animationDelay: "0.1s" }}
+            >
               <div className="bg-accent/20 rounded-full p-4 inline-block mb-3">
                 <MapPin className="w-8 h-8 text-accent" />
               </div>
               <div className="text-3xl font-bold text-accent">All States</div>
-              <div className="text-sm text-white/80">Australia Wide Coverage</div>
+              <div className="text-sm text-white/80">
+                Australia Wide Coverage
+              </div>
             </div>
-            <div className="text-center animate-scale-in" style={{ animationDelay: "0.2s" }}>
+            <div
+              className="text-center animate-scale-in"
+              style={{ animationDelay: "0.2s" }}
+            >
               <div className="bg-accent/20 rounded-full p-4 inline-block mb-3">
                 <Clock className="w-8 h-8 text-accent" />
               </div>
               <div className="text-3xl font-bold text-accent">24/7</div>
               <div className="text-sm text-white/80">Support Available</div>
             </div>
-            <div className="text-center animate-scale-in" style={{ animationDelay: "0.3s" }}>
+            <div
+              className="text-center animate-scale-in"
+              style={{ animationDelay: "0.3s" }}
+            >
               <div className="bg-accent/20 rounded-full p-4 inline-block mb-3">
                 <Shield className="w-6 h-6 text-accent" />
               </div>
